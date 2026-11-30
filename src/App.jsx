@@ -181,7 +181,9 @@ function Portfolio({ content, projects, loading, onNotify }) {
       {sections.contact && <section className="contact-section" id="contact"><div className="contact-decoration"><span>LET’S MAKE</span><span>THINGS</span><span>HAPPEN<span className="pink-dot">.</span></span></div><div className="contact-content"><span className="eyebrow">HAVE A PROJECT OR AN IDEA?</span><h2>Let’s build<br /><em>something useful.</em></h2><p>Have a question, collaboration in mind, or simply want to connect? Send a message.</p><ContactForm email={profile.email} onNotify={onNotify} /><div className="social-links">{profile.github && <a href={profile.github} target="_blank" rel="noreferrer"><Github size={16} /> GitHub <ArrowUpRight size={13} /></a>}{profile.linkedin && <a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={16} /> LinkedIn <ArrowUpRight size={13} /></a>}{profile.facebook && <a href={profile.facebook} target="_blank" rel="noreferrer"><Globe size={16} /> Facebook <ArrowUpRight size={13} /></a>}{profile.website && <a href={profile.website} target="_blank" rel="noreferrer"><ExternalLink size={16} /> Website <ArrowUpRight size={13} /></a>}</div></div></section>}
     </main>
 
-    <footer className="site-footer"><a className="brand footer-brand" href="#home"><span className="brand-mark">{(profile.name || 'C').trim().slice(0, 1).toUpperCase()}</span><span>{profile.name || 'Portfolio'}<small>COMPUTER ENGINEERING</small></span></a><span>Designed to document curiosity, process, and progress.</span><span>© {new Date().getFullYear()} {profile.name || 'Portfolio'}</span></footer>
+    <footer className="site-footer"><a className="brand footer-brand" href="#home"><span className="brand-mark">
+  <img src="/logo.png" alt="logo" />
+</span><span>{profile.name || 'Portfolio'}<small>COMPUTER ENGINEERING</small></span></a><span>Designed to document curiosity, process, and progress.</span><span>© {new Date().getFullYear()} {profile.name || 'Portfolio'}</span></footer>
     {selectedProject && <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />}
   </div>;
 }
