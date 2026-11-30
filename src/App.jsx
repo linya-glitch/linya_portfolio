@@ -269,7 +269,7 @@ function ContactForm({ email, onNotify }) {
   };
   return <form className="contact-form" onSubmit={submit}>
     {sent ? <div className="form-success"><span><Check size={19} /></span><strong>Message sent successfully.</strong><p>Thanks for reaching out. I’ll get back to you soon.</p><button type="button" className="text-link" onClick={() => setSent(false)}>Send another message</button></div> : <>
-      <div className="form-row"><label>Your name<input value={form.name} onChange={(e) => update('name', e.target.value)} placeholder="Marygrace Piattos" required /></label><label>Email address<input type="email" value={form.email} onChange={(e) => update('email', e.target.value)} placeholder="jane@email.com" required /></label></div>
+      <div className="form-row"><label>Your name<input value={form.name} onChange={(e) => update('name', e.target.value)} placeholder="Marygrace Piattos" required /></label><label>Email address<input type="email" value={form.email} onChange={(e) => update('email', e.target.value)} placeholder="marygracepiattos@email.com" required /></label></div>
       <label>Subject <span className="optional-label">OPTIONAL</span><input value={form.subject} onChange={(e) => update('subject', e.target.value)} placeholder="What would you like to discuss?" /></label>
       <label>Message<textarea value={form.message} onChange={(e) => update('message', e.target.value)} placeholder="Tell me a little about it..." rows="4" required /></label>
       <input className="honeypot" tabIndex="-1" autoComplete="off" aria-hidden="true" value={form.company} onChange={(e) => update('company', e.target.value)} />
