@@ -644,3 +644,18 @@ img { display: block; max-width: 100%; }
 .inline-edit-grid .checkbox-field { grid-column: 1 / -1; font-size: 8px; }
 @media (max-width: 620px) { .inline-edit-grid { grid-template-columns: 1fr; } .inline-edit-grid textarea { grid-column: auto; } }
 .career-goal { padding-left: 13px; border-left: 2px solid var(--pink-light); }
+.admin-avatar {
+  width: 38px;
+  height: 38px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}

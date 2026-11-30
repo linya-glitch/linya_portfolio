@@ -362,12 +362,17 @@ function AdminDashboard({ content, setContent, projects, refresh, onNotify }) {
 
   return <div className="admin-shell">
     <aside className={cx('admin-sidebar', showMobileNav && 'admin-sidebar-open')}>
-      <div className="admin-brand"><span className="brand-mark">C</span><span>STUDIO / ADMIN<small>PORTFOLIO CONTROL</small></span><IconButton className="admin-close-mobile" onClick={() => setShowMobileNav(false)}><X size={18} /></IconButton></div>
+      <div className="admin-brand">
+  <span className="brand-mark">
+    <img src="/logo.png" alt="logo.png" />
+  </span><span>STUDIO / ADMIN<small>PORTFOLIO CONTROL</small></span><IconButton className="admin-close-mobile" onClick={() => setShowMobileNav(false)}><X size={18} /></IconButton></div>
       <div className="admin-sidebar-label">WORKSPACE</div>
       <nav className="admin-side-nav">{tabs.map(({ id, label, icon: Icon }) => <button key={id} className={cx(activeTab === id && 'active')} onClick={() => { setActiveTab(id); setEditingProject(null); setShowMobileNav(false); }}><Icon size={17} /><span>{label}</span>{id === 'messages' && messages.length > 0 && <small>{messages.length}</small>}</button>)}</nav>
-      <div className="sidebar-bottom"><div className="admin-secure"><ShieldCheck size={16} /><span><strong>Private workspace</strong><small>Authenticated session</small></span></div><button className="admin-logout" onClick={signOut}><ArrowLeft size={16} /> Sign out</button></div>
+      <div className="sidebar-bottom"><div className="admin-secure"><ShieldCheck size={16} /><span><strong>Private workspace</strong><small>Authenticated session</small><span className="admin-avatar">
+  <img src="/logo.png" alt="logo" />
+</span></span></div><button className="admin-logout" onClick={signOut}><ArrowLeft size={16} /> Sign out</button></div>
     </aside>
-    <div className="admin-main"><header className="admin-topbar"><div className="admin-topbar-left"><IconButton className="admin-menu-mobile" onClick={() => setShowMobileNav(true)}><Menu size={19} /></IconButton><div><span className="eyebrow">PORTFOLIO MANAGER</span><strong>{tabs.find((t) => t.id === activeTab)?.label || 'Dashboard'}</strong></div></div><div className="admin-top-actions"><a href="/" target="_blank" rel="noreferrer" className="admin-view-site">View live site <ArrowUpRight size={14} /></a><span className="admin-avatar">AD</span></div></header>
+    <div className="admin-main"><header className="admin-topbar"><div className="admin-topbar-left"><IconButton className="admin-menu-mobile" onClick={() => setShowMobileNav(true)}><Menu size={19} /></IconButton><div><span className="eyebrow">PORTFOLIO MANAGER</span><strong>{tabs.find((t) => t.id === activeTab)?.label || 'Dashboard'}</strong></div></div><div className="admin-top-actions"><a href="/" target="_blank" rel="noreferrer" className="admin-view-site">View live site <ArrowUpRight size={14} /></a></div></header>
       <div className="admin-content">
         {activeTab === 'overview' && <AdminOverview projects={projects} content={content} onChangeTab={setActiveTab} />}
         {activeTab === 'projects' && <AdminProjects projects={projects} content={content} editingProject={editingProject} setEditingProject={setEditingProject} onRefresh={refresh} onNotify={onNotify} />}
