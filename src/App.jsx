@@ -113,7 +113,9 @@ function Portfolio({ content, projects, loading, onNotify }) {
 
   return <div className="site-shell">
     <header className="site-header">
-      <a className="brand" href="#home" aria-label="Go to homepage"><span className="brand-mark">{(profile.name || 'C').trim().slice(0, 1).toUpperCase()}</span><span>{profile.name || 'Portfolio'}<small>COMPUTER ENGINEERING</small></span></a>
+      <a className="brand" href="#home" aria-label="Go to homepage"><span className="brand-mark">
+  <img src="/logo.png" alt="logo" />
+</span><span>{profile.name || 'Portfolio'}<small>COMPUTER ENGINEERING</small></span></a>
       <nav className={cx('main-nav', mobileMenu && 'main-nav-open')} aria-label="Main navigation">
         {nav.map(([label, id]) => <a key={id} href={`#${id}`} onClick={() => setMobileMenu(false)}>{label}</a>)}
         <button className="nav-theme-mobile" onClick={toggleTheme}>{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />} Theme</button>
