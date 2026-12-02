@@ -171,7 +171,7 @@ function Portfolio({ content, projects, loading, onNotify }) {
       {(sections.experience || sections.achievements) && <section className="content-section journey-section" id="experience">
         <SectionHeading eyebrow="THE JOURNEY SO FAR" title="Learning by doing." description="Experiences, milestones, and moments that continue to shape my work." />
         <div className="journey-columns">
-          <div><h3 className="subsection-title"><BriefcaseBusiness size={17} /> Experience</h3>{asArray(content.experiences).length ? <div className="timeline">{content.experiences.map((item) => <TimelineItem key={item.id || item.role} item={item} />)}</div> : <p className="muted-note">Experience entries.</p>}</div>g
+          <div><h3 className="subsection-title"><BriefcaseBusiness size={17} /> Experience</h3>{asArray(content.experiences).length ? <div className="timeline">{content.experiences.map((item) => <TimelineItem key={item.id || item.role} item={item} />)}</div> : <p className="muted-note">Experience entries.</p>}</div>
           {sections.achievements && <div><h3 className="subsection-title"><Award size={17} /> Milestones</h3>{asArray(content.achievements).length ? <div className="milestone-list">{content.achievements.map((item) => <div className="milestone" key={item.id || item.title}><span className="milestone-icon"><Award size={17} /></span><div><strong>{item.title}</strong><span>{item.organization}{item.date ? ` · ${formatDate(item.date)}` : ''}</span>{item.description && <p>{item.description}</p>}</div></div>)}</div> : <p className="muted-note">Awards, research presentations, and other milestones will be added soon.</p>}</div>}
         </div>
       </section>}
